@@ -254,6 +254,77 @@
         .chat-history::-webkit-scrollbar-thumb:hover {
             background: rgba(37, 117, 252, 0.7);
         }
+        /* Markdown元素样式 */
+        .bot-message h1, .bot-message h2, .bot-message h3 {
+            margin: 0.5em 0;
+            font-weight: bold;
+        }
+
+        .bot-message h1 {
+            font-size: 1.5em;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.3em;
+        }
+
+        .bot-message h2 {
+            font-size: 1.4em;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 0.2em;
+        }
+
+        .bot-message h3 {
+            font-size: 1.3em;
+        }
+
+        .bot-message ul, .bot-message ol {
+            margin: 0.5em 0;
+            padding-left: 2em;
+        }
+
+        .bot-message li {
+            margin-bottom: 0.5em;
+        }
+
+        .bot-message blockquote {
+            margin: 0.5em 0;
+            padding: 0.5em 1em;
+            background-color: #f9f9f9;
+            border-left: 4px solid #ddd;
+            color: #555;
+        }
+
+        .bot-message code {
+            background-color: #f5f5f5;
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        .bot-message pre {
+            background-color: #f5f5f5;
+            padding: 0.5em;
+            border-radius: 4px;
+            overflow: auto;
+        }
+
+        .bot-message pre code {
+            background: none;
+        }
+
+        .bot-message strong {
+            font-weight: bold;
+        }
+
+        .bot-message em {
+            font-style: italic;
+        }
+
+        .bot-message hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, rgba(0,0,0,0.1), rgba(0,0,0,0.2), rgba(0,0,0,0.1));
+            margin: 1em 0;
+        }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -326,46 +397,99 @@
             a.style.textDecoration = 'underline';
             return a;
         };
-
-        function appendMessage(content, isUser) {
+        function appendMessage(content, isUser, isHtml = false) {
             const div = document.createElement('div');
             div.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
 
-            // 分步处理内容
-            const tempDiv = document.createElement('div');
-            tempDiv.textContent = content;
+            if (isUser) {
+                // 用户消息处理（保留原有的链接处理和换行）
+                const tempDiv = document.createElement('div');
+                tempDiv.textContent = content;
 
-            // 第一步：处理URL
-            const walker = document.createTreeWalker(tempDiv, NodeFilter.SHOW_TEXT);
-            while(walker.nextNode()) {
-                const node = walker.currentNode;
-                const parent = node.parentNode;
-                if(parent.nodeName === 'A') continue; // 跳过已有链接
+                // 处理URL
+                const walker = document.createTreeWalker(tempDiv, NodeFilter.SHOW_TEXT);
+                while(walker.nextNode()) {
+                    const node = walker.currentNode;
+                    const parent = node.parentNode;
+                    if(parent.nodeName === 'A') continue;
 
-                const newHtml = node.nodeValue.replace(
-                    /(https?:\/\/[^\s]+)/gi,
-                    (match) => {
-                        const a = createLinkElement(match);
-                        return a.outerHTML;
+                    const newHtml = node.nodeValue.replace(
+                        /(https?:\/\/[^\s]+)/gi,
+                        (match) => {
+                            const a = createLinkElement(match);
+                            return a.outerHTML;
+                        }
+                    );
+
+                    if(newHtml !== node.nodeValue) {
+                        const newElement = document.createElement('span');
+                        newElement.innerHTML = newHtml;
+                        parent.replaceChild(newElement, node);
                     }
-                );
+                }
 
-                if(newHtml !== node.nodeValue) {
-                    const newElement = document.createElement('span');
-                    newElement.innerHTML = newHtml;
-                    parent.replaceChild(newElement, node);
+                // 处理换行
+                const lines = tempDiv.innerHTML.split('\n');
+                lines.forEach(line => {
+                    if(line.trim() === '') return;
+                    const p = document.createElement('p');
+                    p.style.margin = '0.5rem 0';
+                    p.innerHTML = line;
+                    div.appendChild(p);
+                });
+            } else {
+                if (isHtml) {
+                    // 机器人消息且是HTML：直接插入内容
+                    div.innerHTML = content;
+
+                    // 处理HTML中的纯文本URL（确保未被转换的链接）
+                    div.querySelectorAll('p, span, div:not(:has(a))').forEach(element => {
+                        element.innerHTML = element.innerHTML.replace(
+                            /(https?:\/\/[^\s<"]+)/gi,
+                            (match) => {
+                                const a = createLinkElement(match);
+                                return a.outerHTML;
+                            }
+                        );
+                    });
+                } else {
+                    // 机器人消息但不是HTML：按原有方式处理
+                    const tempDiv = document.createElement('div');
+                    tempDiv.textContent = content;
+
+                    // 处理URL
+                    const walker = document.createTreeWalker(tempDiv, NodeFilter.SHOW_TEXT);
+                    while(walker.nextNode()) {
+                        const node = walker.currentNode;
+                        const parent = node.parentNode;
+                        if(parent.nodeName === 'A') continue;
+
+                        const newHtml = node.nodeValue.replace(
+                            /(https?:\/\/[^\s]+)/gi,
+                            (match) => {
+                                const a = createLinkElement(match);
+                                return a.outerHTML;
+                            }
+                        );
+
+                        if(newHtml !== node.nodeValue) {
+                            const newElement = document.createElement('span');
+                            newElement.innerHTML = newHtml;
+                            parent.replaceChild(newElement, node);
+                        }
+                    }
+
+                    // 处理换行
+                    const lines = tempDiv.innerHTML.split('\n');
+                    lines.forEach(line => {
+                        if(line.trim() === '') return;
+                        const p = document.createElement('p');
+                        p.style.margin = '0.5rem 0';
+                        p.innerHTML = line;
+                        div.appendChild(p);
+                    });
                 }
             }
-
-            // 第二步：处理换行
-            const lines = tempDiv.innerHTML.split('\n');
-            lines.forEach(line => {
-                if(line.trim() === '') return;
-                const p = document.createElement('p');
-                p.style.margin = '0.5rem 0';
-                p.innerHTML = line;
-                div.appendChild(p);
-            });
 
             chatHistory.appendChild(div);
             chatHistory.scrollTop = chatHistory.scrollHeight;
@@ -382,16 +506,23 @@
 
             fetch('/process_command', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ command: command })
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({command: command})
             })
             .then(r => r.json())
             .then(data => {
                 chatHistory.removeChild(loadingMsg);
-                const responseText = typeof data.response === 'string'
-                    ? data.response
-                    : JSON.stringify(data.response, null, 2);
-                appendMessage(responseText, false);
+
+                if (data.is_html) {
+                    // 机器人消息且是HTML内容
+                    appendMessage(data.response, false, true);
+                } else {
+                    const responseText = typeof data.response === 'string'
+                        ? data.response
+                        : JSON.stringify(data.response, null, 2);
+                    // 机器人消息但不是HTML内容
+                    appendMessage(responseText, false, false);
+                }
             })
             .catch(error => {
                 chatHistory.removeChild(loadingMsg);
