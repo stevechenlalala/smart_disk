@@ -1,3 +1,4 @@
+# app.py
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 import requests
 from processor import (
@@ -24,6 +25,9 @@ import time
 import base64
 from io import BytesIO
 import qrcode
+import markdown
+from markdown.extensions.nl2br import Nl2BrExtension
+import re
 current_dir = os.path.dirname(os.path.abspath(__file__))
 frontend_path = os.path.join(current_dir, '../front_end')
 app = Flask(__name__, template_folder=frontend_path)
@@ -182,6 +186,12 @@ def check_auth():
             'message': str(e)
         })
 
+# 添加链接识别辅助函数
+def ensure_urls_are_links(text):
+    # 这个正则表达式会匹配所有未包含在<a>标签内的HTTP/HTTPS链接
+    pattern = r'(?<!["\'>])(https?://[^\s<>"]+)(?!["\']\s*>)'
+    return re.sub(pattern, r'<a href="\1" target="_blank">\1</a>', text)
+
 @app.route('/process_command', methods=['POST'])
 def process_command():
     command = request.json.get('command')
@@ -190,7 +200,7 @@ def process_command():
         if command in  ["help", "帮助"]:
             result = (
                 "Hi，我是您的智能网盘助手，以下我的工作流指令及含义：\n"
-                "1. 总结 [学科] 大纲：总结百度网盘中对应学科教学大纲的内容，并提供备课建议。\n"
+                "1. 总结 [学科] 大纲：总结百度网盘中对应学科教学大纲文档的内容，并提供备课建议以及PPT大纲。\n"
                 "2. 需要下载学生试卷：从百度网盘下载学生试卷图片到本地。\n"
                 "3. 需要下载 [学生姓名] 的试卷：通过浏览器下载指定学生的试卷图片。\n"
                 "4. 获取网盘文件全部信息：获取百度网盘指定目录下的所有文件信息。\n"
@@ -282,13 +292,29 @@ def process_command():
         elif command.startswith("需要下载") and command.endswith("大纲"):
             doc_name = command[len("需要下载"):-len("大纲")].strip()
             download_url = generate_download_url(BAIDU_TOKEN, f'/{doc_name}大纲.docx')
-            result = f"下载链接已生成，请访问：{download_url}"
+            #print(download_url)
+            html_response = (
+                f'下载链接已生成，请访问：'
+                f'<a href="{download_url}" target="_blank">{download_url}</a>'
+            )
+            return jsonify({'response': html_response, 'is_html': True})
+
         elif command == "下载全部文档":
             doc_paths = ["/数学大纲.docx", "/化学大纲.docx", "/生物大纲.docx"]
             download_links = [generate_download_url(BAIDU_TOKEN, path) for path in doc_paths]
             result = "全部文档下载链接：\n" + "\n".join(download_links)
         else:
             result = send_query(command)
+        response_text = result if not isinstance(result, str) else result
+        if isinstance(response_text, str):
+            # 确保URL被转换为链接
+            response_text = ensure_urls_are_links(response_text)
+            # 转换Markdown为HTML
+            html_content = markdown.markdown(
+                response_text,
+                extensions=[Nl2BrExtension(), 'fenced_code']
+            )
+            return jsonify({'response': html_content, 'is_html': True})
         return jsonify({'response': str(result)})
     except Exception as e:
         return jsonify({'response': f"操作失败: {str(e)}"})
