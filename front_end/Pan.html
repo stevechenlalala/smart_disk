@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>我的网盘 - 灵阅智评</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+        /* 背景装饰 */
+    body::before, body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+    body::before {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            left: -150px;
+        }
+
+    body::after {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            right: -100px;
+        }
+  /* 侧边栏样式 */
+  .sidebar {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 20px 20px 20px; /* 统一四周边距 */
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            height: calc(100vh - 80px); /* 修正高度计算 */
+        }
+
+        .sidebar h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateX(5px);
+        }
+
+        .sidebar ul li a.active {
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .sidebar ul li a i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin: 20px 20px 20px 0;
+      height: calc(100vh - 40px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .disk-container {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .file-card {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .file-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .file-card i {
+      font-size: 2.5rem;
+      color: #6a11cb;
+      margin-bottom: 10px;
+    }
+
+    .file-card span {
+      text-align: center;
+      word-break: break-word;
+      font-size: 0.95rem;
+    }
+
+    .upload-button {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      align-self: flex-start;
+      box-shadow: 0 6px 15px rgba(33, 150, 243, 0.3);
+    }
+
+    .upload-button:hover {
+      background: linear-gradient(135deg, #5a0db9 0%, #1c68e8 100%);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>灵阅智评</h2>
+    <ul>
+      <li><a href="chat.html"><i class="fas fa-comments"></i>对话</a></li>
+      <li><a href="#" class="active"><i class="fas fa-cloud"></i>我的网盘</a></li>
+      <li><a href="#"><i class="fas fa-share-alt"></i>资源广场</a></li>
+      <li><a href="#"><i class="fas fa-comment-dots"></i>问题反馈</a></li>
+      <li><a href="#"><i class="fas fa-cog"></i>设置</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <div class="disk-container">
+      <button class="upload-button"><i class="fas fa-upload"></i> 上传文件</button>
+      <div class="file-grid">
+        <div class="file-card">
+          <i class="fas fa-file-pdf"></i>
+          <span>试卷样例.pdf</span>
+        </div>
+        <div class="file-card">
+          <i class="fas fa-image"></i>
+          <span>学生答题图.png</span>
+        </div>
+        <div class="file-card">
+          <i class="fas fa-folder"></i>
+          <span>课程资料</span>
+        </div>
+        <div class="file-card">
+          <i class="fas fa-file-excel"></i>
+          <span>成绩表.xlsx</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
