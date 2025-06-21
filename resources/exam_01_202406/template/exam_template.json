@@ -1,0 +1,88 @@
+{
+    "template_id": "exam_fixed_template",
+    "template_name": "初一期末数学试卷",
+    "create_time": "2025-06-21 22:10:53",
+    "question_regions": [
+        {
+            "question_id": "1",
+            "question_type": "",
+            "page_index": 1,
+            "x": 224,
+            "y": 520,
+            "width": 1076,
+            "height": 154
+        },
+        {
+            "question_id": "2",
+            "question_type": "",
+            "page_index": 1,
+            "x": 224,
+            "y": 662,
+            "width": 1122,
+            "height": 166
+        },
+        {
+            "question_id": "3",
+            "question_type": "",
+            "page_index": 2,
+            "x": 232,
+            "y": 208,
+            "width": 1030,
+            "height": 128
+        },
+        {
+            "question_id": "4",
+            "question_type": "",
+            "page_index": 2,
+            "x": 1668,
+            "y": 280,
+            "width": 1148,
+            "height": 472
+        },
+        {
+            "question_id": "5",
+            "question_type": "",
+            "page_index": 2,
+            "x": 1644,
+            "y": 758,
+            "width": 1206,
+            "height": 500
+        },
+        {
+            "question_id": "6",
+            "question_type": "",
+            "page_index": 2,
+            "x": 1662,
+            "y": 1248,
+            "width": 1188,
+            "height": 700
+        },
+        {
+            "question_id": "7",
+            "question_type": "",
+            "page_index": 3,
+            "x": 214,
+            "y": 212,
+            "width": 1116,
+            "height": 880
+        },
+        {
+            "question_id": "8",
+            "question_type": "",
+            "page_index": 3,
+            "x": 1652,
+            "y": 678,
+            "width": 1062,
+            "height": 486
+        },
+        {
+            "question_id": "9",
+            "question_type": "",
+            "page_index": 4,
+            "x": 150,
+            "y": 210,
+            "width": 1264,
+            "height": 1094
+        }
+    ]
+}
