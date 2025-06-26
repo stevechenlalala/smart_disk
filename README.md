@@ -135,11 +135,13 @@ C --> D[report_run.py 报告生成（学生+教师）]
 ## 🛠️ 环境搭建与运行
 ✅ 安装依赖
 请确保你已安装 Node.js (v16+)。
+```
 npm install
-
+```
 ## 🚗 启动开发环境
+```
 npm run dev
-
+```
 ## 📌 功能模块说明
 | 页面            | 功能概述                                  |
 | ------------- | ------------------------------------- |
@@ -150,6 +152,8 @@ npm run dev
 | `Sidebar.vue` | 侧边栏导航组件，高亮当前项                         |
 
 🔗 示例 API 调用（定义于 src/api/index.js）
+
+```
 // 获取登录二维码
 export function getDeviceCode() {
   return fetch('/api/getDeviceCode').then(res => res.json())
@@ -165,7 +169,7 @@ export function submitFeedback(data) {
     body: JSON.stringify(data)
   }).then(res => res.json())
 }
-
+```
 
 🧩 TODO（可扩展）
 ✅ 登录二维码状态监听
