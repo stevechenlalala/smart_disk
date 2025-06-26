@@ -117,19 +117,18 @@ C --> D[report_run.py 报告生成（学生+教师）]
 一个基于 Vue 3 + Vite + Composition API 构建的校园二手/学习资源交易平台前端，支持页面登录、对话交流、资源分享、问题反馈等功能。
 
 🚀 技术栈
-类别	技术
-前端框架	Vue 3 (Composition API)
-构建工具	Vite
-状态管理	Vue ref + 局部响应式
-组件库	自定义 CSS + scoped 样式模块
-路由	vue-router
-通信协议	fetch 接口调用 REST API
-图片资源	public/images/ 目录静态托管
+| 类别   | 技术                                            |
+| ---- | --------------------------------------------- |
+| 前端框架 | [Vue 3](https://vuejs.org/) (Composition API) |
+| 构建工具 | [Vite](https://vitejs.dev/)                   |
+| 状态管理 | Vue `ref` + 局部响应式                             |
+| 组件库  | 自定义 CSS + scoped 样式模块                         |
+| 路由   | `vue-router`                                  |
+| 通信协议 | `fetch` 接口调用 REST API                         |
+| 图片资源 | `public/images/` 目录静态托管                       |
+
 
 📁 项目结构说明
-csharp
-复制
-编辑
 school-trade-frontend/
 ├── public/                         # 静态资源目录
 │   └── images/                    # 存放静态封面图片等资源
@@ -154,37 +153,25 @@ school-trade-frontend/
 ├── package.json                    # 项目信息及依赖描述
 ├── vite.config.js                  # Vite 配置文件
 └── README.md                       # 项目说明文件（当前文件）
+
 🛠️ 环境搭建与运行
 ✅ 安装依赖
 请确保你已安装 Node.js (v16+)。
-
-bash
-复制
-编辑
 npm install
-🚗 启动开发环境
-bash
-复制
-编辑
-npm run dev
-默认访问地址为：
 
-arduino
-复制
-编辑
-http://localhost:5173/
+🚗 启动开发环境
+npm run dev
+
 📌 功能模块说明
-页面	功能概述
-/login	二维码登录页（自动获取 device_code 并查询 auth 状态）
-/chat	用户对话交流，支持文字与图片上传
-/share	资源展示广场，分页展示每页 8 条资源卡片
-/feedback	用户问题反馈表单，填写信息并 POST 上传
-Sidebar.vue	侧边栏导航组件，高亮当前项
+| 页面            | 功能概述                                  |
+| ------------- | ------------------------------------- |
+| `/login`      | 二维码登录页（自动获取 device\_code 并查询 auth 状态） |
+| `/chat`       | 用户对话交流，支持文字与图片上传                      |
+| `/share`      | 资源展示广场，分页展示每页 8 条资源卡片                 |
+| `/feedback`   | 用户问题反馈表单，填写信息并 POST 上传                |
+| `Sidebar.vue` | 侧边栏导航组件，高亮当前项                         |
 
 🔗 示例 API 调用（定义于 src/api/index.js）
-js
-复制
-编辑
 // 获取登录二维码
 export function getDeviceCode() {
   return fetch('/api/getDeviceCode').then(res => res.json())
@@ -200,6 +187,8 @@ export function submitFeedback(data) {
     body: JSON.stringify(data)
   }).then(res => res.json())
 }
+
+
 🧩 TODO（可扩展）
 ✅ 登录二维码状态监听
 
