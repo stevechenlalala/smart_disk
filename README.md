@@ -130,8 +130,35 @@ C --> D[report_run.py 报告生成（学生+教师）]
 
 
 ## 📁 项目结构说明
-![image](https://github.com/user-attachments/assets/76919a4a-bde5-4df9-b046-4324348d368d)
 
+```bash
+📦 FRONT_END
+├── public
+│   └── images/             # 存放项目截图等资源
+├── src
+│   ├── api/                # 接口封装，如 get_device_code, check_auth
+│   ├── assets/
+│   │   └── style.css       # 全局样式
+│   ├── components/
+│   │   └── Sidebar.vue     # 侧边栏组件
+│   ├── directives/
+│   │   └── ripple.js       # 自定义指令（波纹）
+│   ├── router/
+│   │   └── index.js        # vue-router 路由配置
+│   ├── store/              # 状态管理（预留）
+│   ├── views/
+│   │   ├── chat.vue        # 对话页
+│   │   ├── feedback.vue    # 问题反馈页
+│   │   ├── login.vue       # 登录页（扫码/模拟授权）
+│   │   ├── setting.vue     # 设置页（退出登录）
+│   │   └── share.vue       # 资源广场页
+│   ├── App.vue             # 根组件
+│   └── main.js             # 项目入口
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
 ## 🛠️ 环境搭建与运行
 ✅ 安装依赖
 请确保你已安装 Node.js (v16+)。
