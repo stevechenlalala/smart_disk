@@ -112,3 +112,104 @@ C --> D[report_run.py 报告生成（学生+教师）]
 | 学生图片命名 | `students/S202501/1.jpg` 按页命名，文件夹名为学号 |
 
 ---
+
+🎓 Campus Trade Frontend（校园资源共享平台前端）
+一个基于 Vue 3 + Vite + Composition API 构建的校园二手/学习资源交易平台前端，支持页面登录、对话交流、资源分享、问题反馈等功能。
+
+🚀 技术栈
+类别	技术
+前端框架	Vue 3 (Composition API)
+构建工具	Vite
+状态管理	Vue ref + 局部响应式
+组件库	自定义 CSS + scoped 样式模块
+路由	vue-router
+通信协议	fetch 接口调用 REST API
+图片资源	public/images/ 目录静态托管
+
+📁 项目结构说明
+csharp
+复制
+编辑
+school-trade-frontend/
+├── public/                         # 静态资源目录
+│   └── images/                    # 存放静态封面图片等资源
+├── src/
+│   ├── api/                        # 封装后端 API 请求（例如 login、share、feedback）
+│   │   └── index.js
+│   ├── assets/                     # 公共样式资源
+│   │   └── style.css
+│   ├── components/                 # 公共组件
+│   │   ├── Sidebar.vue             # 侧边栏组件
+│   │   └── ripple.js               # 自定义指令（波纹效果）
+│   ├── views/                      # 页面视图
+│   │   ├── login.vue               # 登录页（二维码方式）
+│   │   ├── chat.vue                # 聊天对话页面（支持图片上传）
+│   │   ├── share.vue               # 学习资料资源广场，分页浏览
+│   │   └── feedback.vue            # 问题反馈页面（表单上传）
+│   ├── router/
+│   │   └── index.js                # Vue 路由定义
+│   ├── App.vue                     # 根组件
+│   └── main.js                     # 应用入口文件
+├── index.html                      # 项目 HTML 模板
+├── package.json                    # 项目信息及依赖描述
+├── vite.config.js                  # Vite 配置文件
+└── README.md                       # 项目说明文件（当前文件）
+🛠️ 环境搭建与运行
+✅ 安装依赖
+请确保你已安装 Node.js (v16+)。
+
+bash
+复制
+编辑
+npm install
+🚗 启动开发环境
+bash
+复制
+编辑
+npm run dev
+默认访问地址为：
+
+arduino
+复制
+编辑
+http://localhost:5173/
+📌 功能模块说明
+页面	功能概述
+/login	二维码登录页（自动获取 device_code 并查询 auth 状态）
+/chat	用户对话交流，支持文字与图片上传
+/share	资源展示广场，分页展示每页 8 条资源卡片
+/feedback	用户问题反馈表单，填写信息并 POST 上传
+Sidebar.vue	侧边栏导航组件，高亮当前项
+
+🔗 示例 API 调用（定义于 src/api/index.js）
+js
+复制
+编辑
+// 获取登录二维码
+export function getDeviceCode() {
+  return fetch('/api/getDeviceCode').then(res => res.json())
+}
+
+// 提交反馈
+export function submitFeedback(data) {
+  return fetch('/api/submitFeedback', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  }).then(res => res.json())
+}
+🧩 TODO（可扩展）
+✅ 登录二维码状态监听
+
+✅ 聊天上传图片显示
+
+✅ 用户反馈表单提交
+
+🔲 用户注册与认证
+
+🔲 聊天消息历史记录
+
+🔲 后台管理面板
+
