@@ -113,6 +113,7 @@ C --> D[report_run.py 报告生成（学生+教师）]
 
 ---
 
+
 # 🎓 Campus Trade Frontend（校园资源共享平台前端）
 一个基于 Vue 3 + Vite + Composition API 构建的校园二手/学习资源交易平台前端，支持页面登录、对话交流、资源分享、问题反馈等功能。
 
@@ -129,32 +130,8 @@ C --> D[report_run.py 报告生成（学生+教师）]
 
 
 ## 📁 项目结构说明
-```
-school-trade-frontend/
-├── public/                         # 静态资源目录
-│   └── images/                    # 存放静态封面图片等资源
-├── src/
-│   ├── api/                        # 封装后端 API 请求（例如 login、share、feedback）
-│   │   └── index.js
-│   ├── assets/                     # 公共样式资源
-│   │   └── style.css
-│   ├── components/                 # 公共组件
-│   │   ├── Sidebar.vue             # 侧边栏组件
-│   │   └── ripple.js               # 自定义指令（波纹效果）
-│   ├── views/                      # 页面视图
-│   │   ├── login.vue               # 登录页（二维码方式）
-│   │   ├── chat.vue                # 聊天对话页面（支持图片上传）
-│   │   ├── share.vue               # 学习资料资源广场，分页浏览
-│   │   └── feedback.vue            # 问题反馈页面（表单上传）
-│   ├── router/
-│   │   └── index.js                # Vue 路由定义
-│   ├── App.vue                     # 根组件
-│   └── main.js                     # 应用入口文件
-├── index.html                      # 项目 HTML 模板
-├── package.json                    # 项目信息及依赖描述
-├── vite.config.js                  # Vite 配置文件
-└── README.md                       # 项目说明文件（当前文件）
-```
+![image](https://github.com/user-attachments/assets/76919a4a-bde5-4df9-b046-4324348d368d)
+
 ## 🛠️ 环境搭建与运行
 ✅ 安装依赖
 请确保你已安装 Node.js (v16+)。
