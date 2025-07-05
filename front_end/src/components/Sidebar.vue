@@ -9,7 +9,7 @@
       </li>
       <li>
         <RouterLink to="/workbench" :class="{ active: isActive('/workbench') }">
-          <i class="fas fa-cloud"></i> 我的工作台
+          <i class="fas fa-desktop"></i> 我的工作台
         </RouterLink>
       </li>
       <li>
