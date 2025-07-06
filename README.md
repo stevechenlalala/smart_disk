@@ -120,15 +120,30 @@ http://localhost:5000/
 
 ```
 back_end/
-├── models/                # 数据结构（题目区域、学生结果等）
-├── services/              # 各模块核心业务逻辑
-├── tools/                 # 工具脚本（如教师区域框选）
-├── utils/                 # 公共工具与API封装
-├── resources/             # 运行期间生成的试卷数据
-├── batch_run.py           # 全班学生批改入口（批量处理）
-├── exam_runner.py         # 单学生分析入口（调试用）
-├── report_runner.py          # 分析报告生成入口
-├── main.py                # 临时测试入口（可忽略）
+├── file_summary/                     # 云盘文件索引
+│   └── Netdisk_file_summary.csv
+├── models/                           # 数据结构定义
+│   └── SmartGrader/
+│       ├── exam_template.py         # 题目区域定义 QuestionRegion，模板结构
+│       ├── student_result.py        # 学生作答结果结构 QuestionResult
+├── services/                         # 核心业务逻辑模块
+│   └── SmartGrader/
+│       ├── feedback_process_service.py            # 用户反馈处理（功能/性能问题等）
+│       ├── Netdisk_file_summary_service.py        # 云盘资源聚合与管理
+│       ├── Smart_file_search_service.py           # 教学资源搜索与推荐
+│       ├── Smart_organize_suggestion_service.py   # 教学建议生成
+│       ├── Summary_teaching_program_service.py    # 教案结构总结
+│       ├── user_common_query_service.py           # 用户行为数据分析
+├── tools/
+│   └── region_annotator.py          # 卷面区域标注工具（图形辅助生成坐标）
+├── utils/                           # 工具类与 API 封装
+│   ├── app.py                       # Flask 主程序入口
+│   ├── config.py                    # 项目配置文件
+│   ├── exam_runner.py               # 单学生分析入口（调试阶段使用）
+│   ├── report_runner.py             # 报告生成入口（学生 + 班级）
+│   └── __init__.py
+├── main.py                          # 临时测试入口（可忽略）
+
 ```
 
 
