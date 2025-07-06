@@ -137,24 +137,6 @@ front_end/
 └── vite.config.js              # Vite 构建配置文件
 ```
 
-## 🛠 后端（Python 3.10）
-
-```bash
-# 1. 确保你位于 smart_disk-main 根目录（注意：不要进入 back_end 文件夹）
-cd smart_disk-main
-
-# 2. 使用 pip 安装后端所需依赖（Python 3.10）
-pip install -r requirements.txt
-
-# 3. 启动后端服务
-python -m back_end.app
-
-# 4. 后端启动后将在本地运行（端口由 app 内部配置决定）
-# 示例访问地址（假设为 Flask 默认端口）：
-http://localhost:5000/
-```
-⚠️ 启动时，确保你位于 smart_disk-main 根目录（注意：不要进入 back_end 文件夹）
-
 ### 📁 后端目录结构说明（back_end/）
 
 ```
