@@ -261,7 +261,7 @@ def process_command():
             subject = command[2:-2].strip()
             # 检查CSV文件是否存在
             if not os.path.exists(CSV_PATH):
-                result = "请先生成/刷新网盘文件摘要以生成文件索引摘要"
+                result = "索引文件不存在，请先输入并发送[生成/刷新网盘文件摘要]以建立网盘文件索引"
             else:
                 # 读取CSV文件，查找匹配的文件路径
                 found = False
