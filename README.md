@@ -46,7 +46,7 @@
 ✅ 前端推荐使用 VSCode 开发环境
 ```
 
-### 📦 前端（Vue 3 + Vite）
+## 📦 前端（Vue 3 + Vite）
 
 ```bash
 # 1. 进入前端项目目录
@@ -66,7 +66,39 @@ npm run dev
 # 5. 打开浏览器访问前端页面（默认端口为 5173）
 http://localhost:5173/
 ```
-### 🛠 后端（Python 3.10）
+### 📁 前端目录结构说明（front_end/）
+```bash
+front_end/
+├── public/                      # 静态资源目录（如 favicon）
+├── src/
+│   ├── api/                     # 与后端交互的接口封装
+│   │   └── index.js
+│   ├── assets/                  # 样式资源目录
+│   │   └── style.css
+│   ├── components/              # 公共组件（如侧边栏）
+│   │   └── Sidebar.vue
+│   ├── directives/              # 自定义指令（如水波纹效果）
+│   │   └── ripple.js
+│   ├── router/                  # 路由配置与守卫逻辑
+│   │   └── index.js
+│   └── views/                   # 页面视图（核心功能页面）
+│       ├── Annotator.vue       # 教案标注功能页面
+│       ├── chat.vue            # 聊天/问答对话页面
+│       ├── feedback.vue        # 用户反馈页面
+│       ├── login.vue           # 登录页
+│       ├── setting.vue         # 设置页
+│       ├── share.vue           # 资源分享页
+│       ├── SmartGrader.vue     # AI批改页面
+│       └── workbench.vue       # 教学工作台主页
+├── App.vue                     # 根组件
+├── index.html                  # 主 HTML 页面入口
+├── main.js                     # 应用入口文件
+├── package.json                # 项目依赖配置
+├── package-lock.json           # 锁定依赖版本
+└── vite.config.js              # Vite 构建配置文件
+```
+
+## 🛠 后端（Python 3.10）
 
 ```bash
 # 1. 确保你位于 smart_disk-main 根目录（注意：不要进入 back_end 文件夹）
@@ -82,6 +114,23 @@ python -m back_end.app
 # 示例访问地址（假设为 Flask 默认端口）：
 http://localhost:5000/
 ```
+⚠️ 启动时，确保你位于 smart_disk-main 根目录（注意：不要进入 back_end 文件夹）
+
+### 📁 后端目录结构说明（back_end/）
+
+```
+back_end/
+├── models/                # 数据结构（题目区域、学生结果等）
+├── services/              # 各模块核心业务逻辑
+├── tools/                 # 工具脚本（如教师区域框选）
+├── utils/                 # 公共工具与API封装
+├── resources/             # 运行期间生成的试卷数据
+├── batch_run.py           # 全班学生批改入口（批量处理）
+├── exam_runner.py         # 单学生分析入口（调试用）
+├── report_runner.py          # 分析报告生成入口
+├── main.py                # 临时测试入口（可忽略）
+```
+
 
 ### 🖥️ 备用演示方案（远程桌面）
 
