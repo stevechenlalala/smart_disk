@@ -90,9 +90,9 @@ http://localhost:5000/
 
 如在本地运行环境中遇到问题，可使用 Windows 自带的“远程桌面连接（mstsc）”工具，连接至以下演示环境：
 
-🌐 远程地址：101.34.87.19
-👤 用户名：Administrator
-🔐 密码：SmartDisk123
+>🌐 远程地址：101.34.87.19
+>👤 用户名：Administrator
+>🔐 密码：SmartDisk123
 
 > 登录后可直接访问已部署的项目环境，无需本地运行配置。
 
@@ -146,18 +146,18 @@ back_end/
 │
 ├── models/ # 数据结构定义
 │ └── SmartGrader/
-│ ├── exam_template.py # 定义题目区域 QuestionRegion、模板结构
-│ ├── student_result.py # 定义学生答题结果 QuestionResult
+│     ├── exam_template.py # 定义题目区域 QuestionRegion、模板结构
+│     ├── student_result.py # 定义学生答题结果 QuestionResult
 │ └── init.py
 │
 ├── services/ # 核心业务逻辑模块
-│ └── SmartGrader/
-│ ├── analysis_service.py # 借助因果推理的答题辅助分析模块
-│ ├── multimodal_service.py # 多模态模型调用与答题理解
-│ ├── preprocessing_service.py # 卷面图像拼接 + 区域提取
-│ ├── report_service.py # 学生/教师报告生成
-│ ├── SmartGraderGateway.py # 统一服务网关与流程管理
-│ └── init.py
+│     └── SmartGrader/
+│     ├── analysis_service.py # 借助因果推理的答题辅助分析模块
+│     ├── multimodal_service.py # 多模态模型调用与答题理解
+│     ├── preprocessing_service.py # 卷面图像拼接 + 区域提取
+│     ├── report_service.py # 学生/教师报告生成
+│     ├── SmartGraderGateway.py # 统一服务网关与流程管理
+│     └── init.py
 │ ├── feedback_process_service.py # 用户反馈处理模块（Bug/功能建议）
 │ ├── Netdisk_file_summary_service.py # 云盘资源聚合与索引
 │ ├── Smart_file_search_service.py # 文件搜索与智能推荐
@@ -170,13 +170,13 @@ back_end/
 │
 ├── utils/ # 工具类与模型 API 封装
 │ └── SmartGrader/
-│ ├── auth_util.py # 蓝心 API 鉴权
-│ ├── data_utils.py # JSON / CSV 导入导出
-│ ├── image_utils.py # 图像处理（合并、增强等）
-│ ├── logger.py # 日志记录器（可扩展）
-│ ├── large_model_client.py # 文本大模型接口（如蓝心70B）
-│ ├── multimodal_client.py # 多模态模型接口（图+文本）
-│ └── init.py
+│     ├── auth_util.py # 蓝心 API 鉴权
+│     ├── data_utils.py # JSON / CSV 导入导出
+│     ├── image_utils.py # 图像处理（合并、增强等）
+│     ├── logger.py # 日志记录器（可扩展）
+│     ├── large_model_client.py # 文本大模型接口（如蓝心70B）
+│     ├── multimodal_client.py # 多模态模型接口（图+文本）
+│     └── init.py
 │ ├── General_Functions.py # 通用函数库
 │ ├── get_all_files.py # 文件遍历与资源采集
 │ ├── Way_of_Summary.py # 教案结构总结逻辑
