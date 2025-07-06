@@ -68,7 +68,7 @@ npm run dev
 # 5. 打开浏览器访问前端页面（默认端口为 5173）
 http://localhost:5173/
 ```
-### 🛠 后端（Python 3.10）
+### 🛠 后端（Python 3.10.x）
 
 ```bash
 # 1. 确保你位于 smart_disk-main 根目录（注意：不要进入 back_end 文件夹）
