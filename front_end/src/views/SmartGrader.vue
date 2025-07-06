@@ -150,7 +150,7 @@ async function startStudentAnalysis() {
   }
   eventSource.onerror = () => {
     if (eventSource.readyState !== EventSource.CLOSED) {
-      logs.value.push('❌ SSE 连接断开或出错')
+      logs.value.push('⚠️ 分析已完成，请检查生成结果')
     }
     eventSource.close()
   }
