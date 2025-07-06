@@ -263,7 +263,7 @@ def process_command():
             REMOTE_FILE_PATH = '/化学大纲.docx'
             result = summary_teaching_program(BAIDU_TOKEN, REMOTE_FILE_PATH)
         elif command == "批改学生试卷":
-            pass #在此处整合相应功能函数
+            result = "请点击侧边栏[我的工作台]→试卷智能批改访问该功能"
         elif command == "生成/刷新网盘文件摘要":
             result = summary_all_files(BAIDU_TOKEN)
         elif command.startswith("帮我找到"):
