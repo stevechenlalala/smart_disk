@@ -291,6 +291,7 @@ def generate_knowledge_summary_prompt(text_content):
         "2. 每个知识点包含关键概念和简要解释\n"
         "3. 标注重点和难点内容\n"
         "4. 使用中文输出，结构清晰\n\n"
+        "5. 简明扼要，字数300字以内\n"
         "课程大纲内容如下：\n"
         f"{text_content[:4000]}"  # 限制输入长度
     )
@@ -306,6 +307,7 @@ def generate_teaching_suggestion_prompt(text_content):
         "3. 推荐教学资源和辅助材料\n"
         "4. 设计课堂互动环节\n"
         "5. 使用中文输出，结构清晰\n\n"
+        "6. 简明扼要，字数300字以内\n"
         "课程大纲内容如下：\n"
         f"{text_content[:4000]}"  # 限制输入长度
     )
@@ -320,6 +322,7 @@ def generate_ppt_outline_prompt(text_content):
         "2. 每课时包含5-8张幻灯片\n"
         "3. 每张幻灯片注明标题和主要内容要点\n"
         "4. 使用中文输出，结构清晰\n\n"
+        "5. 简明扼要，字数300字以内\n"
         "课程大纲内容如下：\n"
         f"{text_content[:4000]}"  # 限制输入长度
     )
