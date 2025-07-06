@@ -72,6 +72,11 @@ http://localhost:5000/
 
     建议通过 Windows 自带的“远程桌面连接”工具（mstsc）访问，登录后可直接查看项目部署效果。
 ---
+### 🖼️ 复赛海报
+<p align="center">
+  <img src="复赛海报.png" alt="复赛海报" style="max-width: 100%; height: auto;" />
+</p>
 
+---
 
 
