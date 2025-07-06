@@ -185,7 +185,6 @@ back_end/
 ├── app.py #  后端主服务入口（Flask Web 应用）
 ├── exam_runner.py #  多模态答题批量分析入口（图文题处理）
 ├── report_runner.py #  报告批量生成入口（学生+班级报告）
-├── config.py #  项目配置文件（端口、路径等）
 └── main.py #  临时测试脚本（调试用，可忽略）
 ```
 
