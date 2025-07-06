@@ -1,213 +1,77 @@
-# 🧠 教师智能批改系统（后端）· 开发文档
+# 灵阅智评 —— 基于蓝心大模型及多模态技术的教学智能助手
 
-本项目为“基于蓝心大模型与多模态图像识别的教师批改助手”，此文档专供项目组内部使用，帮助后端开发成员理解目录结构、各模块职责与依赖关系。
+> 灵阅赋能，智评万千 —— 让 “AI” 读懂教育的 “爱”
 
----
+## 📚 项目成员
 
-## 📁 项目结构总览
+陈立、陈佳程、曹家铭
 
-```
-back_end/
-├── models/                # 数据结构（题目区域、学生结果等）
-├── services/              # 各模块核心业务逻辑
-├── tools/                 # 工具脚本（如教师区域框选）
-├── utils/                 # 公共工具与API封装
-├── resources/             # 运行期间生成的试卷数据
-├── batch_run.py           # 全班学生批改入口（批量处理）
-├── exam_runner.py         # 单学生分析入口（调试用）
-├── report_run.py          # 分析报告生成入口
-├── main.py                # 临时测试入口（可忽略）
-```
+## 📝 作品概述
 
----
+“灵阅智评”是一款基于 **蓝心大模型** 与 **多模态技术** 的教学智能助手，服务对象为中小学及教育机构教师。项目聚焦于教学资源管理、试卷智能批改与学情分析三大核心应用场景。
 
-## 🧱 模块功能详解
+系统围绕教育场景中存在的关键问题——如资源分散、批改效率低、反馈滞后、数据孤岛等——提供一站式智能解决方案。
 
-### 📦 `models/` — 数据结构定义
+**核心功能包括：**
 
-| 文件 | 说明 |
-|------|------|
-| `exam_template.py` | 定义题目区域 `QuestionRegion`、模板整体结构 |
-| `student_result.py` | 定义每题解答结果 `QuestionResult`，学生总体结果 |
+- ✨ 教学资源的统一管理与调用
+- ✨ 试卷上传后的图文智能识别（OCR + 多模态理解）
+- ✨ 结合 70B 大模型的精准自动批改
+- ✨ 个性化学情报告自动生成
+- ✨ 百度网盘 API 集成，实现资源自动同步
+
+## 🚀 安装与启动方式
+
+本项目为前后端分离架构，请分别进入对应目录进行安装与启动。
 
 ---
 
-### ⚙️ `services/` — 业务逻辑模块
-
-| 文件 | 功能 |
-|------|------|
-| `preprocessing_service.py` | 图像拼接与题目区域生成 |
-| `multimodal_service.py`    | 多模态模型调用与答题理解 |
-| `analysis_service.py`      | 错因归类分析辅助模块（可拓展） |
-| `report_service.py`        | 文本报告生成（学生 + 教师） |
-
----
-
-### 🛠️ `utils/` — 工具类 & API 封装
-
-| 文件 | 功能说明 |
-|------|----------|
-| `auth_util.py`             | 蓝心 API 鉴权与签名 |
-| `data_utils.py`            | JSON / CSV 导入导出 |
-| `image_utils.py`           | 图像合并、绘制等基础处理 |
-| `multimodal_client.py`     | 多模态模型调用封装 |
-| `large_model_client.py`    | 文字模型调用封装（蓝心70B） |
-| `logger.py`                | 统一日志输出（可拓展） |
-
----
-
-### 🔧 `tools/` — 独立使用脚本
-
-| 文件 | 功能 |
-|------|------|
-| `region_annotator.py` | 教师试卷区域标注图形工具，生成题目框坐标模板 |
-
----
-
-### 🧪 根目录主程序
-
-| 脚本 | 用途说明 |
-|------|----------|
-| `exam_runner.py`  | 单学生调试流程，便于开发阶段测试 |
-| `batch_run.py`    | 全班学生试卷分析主入口 |
-| `report_run.py`   | 报告生成（学生报告 + 班级总结） |
-
----
-
-## 🔁 运行流程图
-
-```mermaid
-graph TD
-A[region_annotator.py 教师框题目区域] --> B[exam_runner.py / batch_run.py 多模态分析]
-B --> C[results_json/*.json 分析结果]
-C --> D[report_run.py 报告生成（学生+教师）]
-```
-
----
-
-## 🚀 开发建议 & 调试指引
-
-- 🔍 **调试单题目流程** → 使用 `exam_runner.py`
-- 📊 **调试报告生成逻辑** → 修改 `report_service.py`
-- 🧩 **错误类型归类扩展** → `student_result.py` + `analysis_service.py`
-- 🖼️ **测试图像合成工具** → 独立调用 `image_utils.py`
-
----
-
-## 🔮 后续建议开发功能
-
-- ✅ 自动题型识别（由蓝心模型完成）
-- 📈 支持教学图表分析（柱状图、雷达图等）
-- 🌐 接入前后端平台（推荐 FastAPI）
-- 📄 报告导出 PDF（样式排版）
-
----
-
-## 🧭 项目协作约定
-
-| 内容 | 说明 |
-|------|------|
-| 数据目录结构 | 所有考试放在 `resources/exam_xxxxx/` 目录下 |
-| 必含文件夹 | `teacher_images/`, `students/`, `template/` |
-| 学生图片命名 | `students/S202501/1.jpg` 按页命名，文件夹名为学号 |
-
----
-
-
-# 🎓 Campus Trade Frontend（校园资源共享平台前端）
-一个基于 Vue 3 + Vite + Composition API 构建的校园二手/学习资源交易平台前端，支持页面登录、对话交流、资源分享、问题反馈等功能。
-
-## 🚀 技术栈
-| 类别   | 技术                                            |
-| ---- | --------------------------------------------- |
-| 前端框架 | [Vue 3](https://vuejs.org/) (Composition API) |
-| 构建工具 | [Vite](https://vitejs.dev/)                   |
-| 状态管理 | Vue `ref` + 局部响应式                             |
-| 组件库  | 自定义 CSS + scoped 样式模块                         |
-| 路由   | `vue-router`                                  |
-| 通信协议 | `fetch` 接口调用 REST API                         |
-| 图片资源 | `public/images/` 目录静态托管                       |
-
-
-## 📁 项目结构说明
+### 📦 前端（Vue 3 + Vite）
 
 ```bash
-📦 FRONT_END
-├── public
-│   └── images/             # 存放项目截图等资源
-├── src
-│   ├── api/                # 接口封装，如 get_device_code, check_auth
-│   ├── assets/
-│   │   └── style.css       # 全局样式
-│   ├── components/
-│   │   └── Sidebar.vue     # 侧边栏组件
-│   ├── directives/
-│   │   └── ripple.js       # 自定义指令（波纹）
-│   ├── router/
-│   │   └── index.js        # vue-router 路由配置
-│   ├── store/              # 状态管理（预留）
-│   ├── views/
-│   │   ├── chat.vue        # 对话页
-│   │   ├── feedback.vue    # 问题反馈页
-│   │   ├── login.vue       # 登录页（扫码/模拟授权）
-│   │   ├── setting.vue     # 设置页（退出登录）
-│   │   └── share.vue       # 资源广场页
-│   ├── App.vue             # 根组件
-│   └── main.js             # 项目入口
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-```
-## 🛠️ 环境搭建与运行
-✅ 安装依赖
-请确保你已安装 Node.js (v16+)。
-```
+# 1. 进入前端项目目录
+cd front_end
+
+# 2. 安装依赖
 npm install
-```
-## 🚗 启动开发环境
-```
+
+# 3. 安装额外依赖库
+npm install fabric@5.3.0 --save
+npm install axios
+
+# 4. 启动开发服务器
 npm run dev
+
+# 5. 打开浏览器访问前端页面（默认端口为 5173）
+http://localhost:5173/
 ```
-## 📌 功能模块说明
-| 页面            | 功能概述                                  |
-| ------------- | ------------------------------------- |
-| `/login`      | 二维码登录页（自动获取 device\_code 并查询 auth 状态） |
-| `/chat`       | 用户对话交流，支持文字与图片上传                      |
-| `/share`      | 资源展示广场，分页展示每页 8 条资源卡片                 |
-| `/feedback`   | 用户问题反馈表单，填写信息并 POST 上传                |
-| `Sidebar.vue` | 侧边栏导航组件，高亮当前项                         |
+### 🛠 后端（Python 3.10）
 
-🔗 示例 API 调用（定义于 src/api/index.js）
+```bash
+# 1. 确保你位于 smart_disk-main 根目录（注意：不要进入 back_end 文件夹）
+cd smart_disk-main
 
-```
-// 获取登录二维码
-export function getDeviceCode() {
-  return fetch('/api/getDeviceCode').then(res => res.json())
-}
+# 2. 使用 pip 安装后端所需依赖（Python 3.10）
+pip install -r requirements.txt
 
-// 提交反馈
-export function submitFeedback(data) {
-  return fetch('/api/submitFeedback', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(data)
-  }).then(res => res.json())
-}
+# 3. 启动后端服务
+python -m back_end.app
+
+# 4. 后端启动后将在本地运行（端口由 app 内部配置决定）
+# 示例访问地址（假设为 Flask 默认端口）：
+http://localhost:5000/
 ```
 
-🧩 TODO（可扩展）
-✅ 登录二维码状态监听
+### 🖥️ 备用演示方案（远程桌面）
 
-✅ 聊天上传图片显示
+如本地环境运行出现问题，可通过 Windows 远程桌面登录演示环境：
 
-✅ 用户反馈表单提交
+远程地址：101.34.87.19
+用户名：Administrator
+密码：SmartDisk123
 
-🔲 用户注册与认证
+    建议通过 Windows 自带的“远程桌面连接”工具（mstsc）访问，登录后可直接查看项目部署效果。
+---
 
-🔲 聊天消息历史记录
 
-🔲 后台管理面板
 
