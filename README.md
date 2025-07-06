@@ -141,30 +141,52 @@ front_end/
 
 ```
 back_end/
-├── file_summary/                     # 云盘文件索引
-│   └── Netdisk_file_summary.csv
-├── models/                           # 数据结构定义
-│   └── SmartGrader/
-│       ├── exam_template.py         # 题目区域定义 QuestionRegion，模板结构
-│       ├── student_result.py        # 学生作答结果结构 QuestionResult
-├── services/                         # 核心业务逻辑模块
-│   └── SmartGrader/
-│       ├── feedback_process_service.py            # 用户反馈处理（功能/性能问题等）
-│       ├── Netdisk_file_summary_service.py        # 云盘资源聚合与管理
-│       ├── Smart_file_search_service.py           # 教学资源搜索与推荐
-│       ├── Smart_organize_suggestion_service.py   # 教学建议生成
-│       ├── Summary_teaching_program_service.py    # 教案结构总结
-│       ├── user_common_query_service.py           # 用户行为数据分析
-├── tools/
-│   └── region_annotator.py          # 卷面区域标注工具（图形辅助生成坐标）
-├── utils/                           # 工具类与 API 封装
-│   ├── app.py                       # Flask 主程序入口
-│   ├── config.py                    # 项目配置文件
-│   ├── exam_runner.py               # 单学生分析入口（调试阶段使用）
-│   ├── report_runner.py             # 报告生成入口（学生 + 班级）
-│   └── __init__.py
-├── main.py                          # 临时测试入口（可忽略）
-
+├── file_summary/ # 云盘文件索引与元数据
+│ └── Netdisk_file_summary.csv
+│
+├── models/ # 数据结构定义
+│ └── SmartGrader/
+│ ├── exam_template.py # 定义题目区域 QuestionRegion、模板结构
+│ ├── student_result.py # 定义学生答题结果 QuestionResult
+│ └── init.py
+│
+├── services/ # 核心业务逻辑模块
+│ └── SmartGrader/
+│ ├── analysis_service.py # 借助因果推理的答题辅助分析模块
+│ ├── multimodal_service.py # 多模态模型调用与答题理解
+│ ├── preprocessing_service.py # 卷面图像拼接 + 区域提取
+│ ├── report_service.py # 学生/教师报告生成
+│ ├── SmartGraderGateway.py # 统一服务网关与流程管理
+│ └── init.py
+│ ├── feedback_process_service.py # 用户反馈处理模块（Bug/功能建议）
+│ ├── Netdisk_file_summary_service.py # 云盘资源聚合与索引
+│ ├── Smart_file_search_service.py # 文件搜索与智能推荐
+│ ├── Smart_organize_suggestion_service.py # 教学建议生成
+│ ├── Summary_teaching_program_service.py # 教案结构总结
+│ └── user_common_query_service.py # 用户行为分析接口
+│
+├── tools/ # 标注辅助工具
+│ └── region_annotator.py # 教师图形标注工具（区域坐标生成）
+│
+├── utils/ # 工具类与模型 API 封装
+│ └── SmartGrader/
+│ ├── auth_util.py # 蓝心 API 鉴权
+│ ├── data_utils.py # JSON / CSV 导入导出
+│ ├── image_utils.py # 图像处理（合并、增强等）
+│ ├── logger.py # 日志记录器（可扩展）
+│ ├── large_model_client.py # 文本大模型接口（如蓝心70B）
+│ ├── multimodal_client.py # 多模态模型接口（图+文本）
+│ └── init.py
+│ ├── General_Functions.py # 通用函数库
+│ ├── get_all_files.py # 文件遍历与资源采集
+│ ├── Way_of_Summary.py # 教案结构总结逻辑
+│ └── init.py
+│
+├── app.py #  后端主服务入口（Flask Web 应用）
+├── exam_runner.py #  多模态答题批量分析入口（图文题处理）
+├── report_runner.py #  报告批量生成入口（学生+班级报告）
+├── config.py #  项目配置文件（端口、路径等）
+└── main.py #  临时测试脚本（调试用，可忽略）
 ```
 
 
