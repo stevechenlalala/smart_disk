@@ -47,7 +47,15 @@
 ✅ pip, npm, Git 已预安装
 ✅ 前端推荐使用 VSCode 开发环境
 ```
-
+Node.js下载链接：
+```
+https://nodejs.org/dist/v20.19.3/node-v20.19.3-x64.msi
+```
+python-3.10下载链接：
+```
+https://www.python.org/ftp/python/3.10.0/python-3.10.0-amd64.exe
+```
+⚠️ 第一次安装需要更改系统环境变量
 ### 📦 前端（Vue 3 + Vite）
 
 ```bash
