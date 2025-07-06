@@ -21,6 +21,7 @@ from markdown.extensions.nl2br import Nl2BrExtension
 import re
 from flask import send_from_directory
 import json
+import csv
 from sympy import false
 
 from back_end.utils.config import CONFIG
@@ -46,6 +47,7 @@ MODEL = "qwen-turbo"
 # 百度OAuth配置
 BAIDU_CLIENT_ID = 'WqM4WMYOV8A1WwhIHM0tDyY0Hz22tsZv'
 BAIDU_CLIENT_SECRET = 'fPNA3KDpqHVUeEfOxLjOqbgz2mHeg1Rm'
+CSV_PATH = 'file_summary/Netdisk_file_summary.csv'
 # 主路由处理
 # 更新主路由处理函数
 @app.route('/', defaults={'path': ''})
@@ -253,26 +255,37 @@ def process_command():
                 "6. 您还可以输入其他自然语言以直接与蓝心大模型进行对话问答。\n"
             )
 
-        elif command == "总结生物大纲":
-            REMOTE_FILE_PATH = '/生物大纲.docx'
-            result = summary_teaching_program(BAIDU_TOKEN, REMOTE_FILE_PATH)
-        elif command == "总结数学大纲":
-            REMOTE_FILE_PATH = '/数学大纲.docx'
-            result = summary_teaching_program(BAIDU_TOKEN, REMOTE_FILE_PATH)
-        elif command == "总结化学大纲":
-            REMOTE_FILE_PATH = '/化学大纲.docx'
-            result = summary_teaching_program(BAIDU_TOKEN, REMOTE_FILE_PATH)
+
+        elif command.startswith("总结") and command.endswith("大纲"):
+            # 提取学科名称
+            subject = command[2:-2].strip()
+            # 检查CSV文件是否存在
+            if not os.path.exists(CSV_PATH):
+                result = "请先生成/刷新网盘文件摘要以生成文件索引摘要"
+            else:
+                # 读取CSV文件，查找匹配的文件路径
+                found = False
+                with open(CSV_PATH, 'r', encoding='utf-8') as file:
+                    reader = csv.DictReader(file)
+                    for row in reader:
+                        # 检查文件名是否包含学科名称和"大纲"关键词
+                        if subject in row['文件名'] and '大纲' in row['文件名']:
+                            remote_file_path = row['文件路径']
+                            result = summary_teaching_program(BAIDU_TOKEN, remote_file_path)
+                            found = True
+                            break
+                if not found:
+                    result = f"未找到与'{subject}'相关的大纲文件，请确保文件已存在且包含'大纲'关键词"
+
         elif command == "批改学生试卷":
-            result = "请点击侧边栏[我的工作台]→试卷智能批改访问该功能"
+            result = "请点击侧边栏[我的工作台]→试卷智能批改访问该功能" #在此处整合相应功能函数
         elif command == "生成/刷新网盘文件摘要":
             result = summary_all_files(BAIDU_TOKEN)
         elif command.startswith("帮我找到"):
             query = command
-            csv_path = 'file_summary/Netdisk_file_summary.csv'
-            result = smart_search(csv_path,query)
+            result = smart_search(CSV_PATH,query)
         elif command == "为我提供文件归档建议":
-            csv_path = 'file_summary/Netdisk_file_summary.csv'
-            result = smart_organize_suggestion(csv_path)
+            result = smart_organize_suggestion(CSV_PATH)
             # 处理带附件的命令
         elif attachment:
             # 创建临时上传目录
