@@ -149,8 +149,6 @@ front_end/
 
 ```
 back_end/
-├── file_summary/ # 云盘文件索引与元数据
-│ └── Netdisk_file_summary.csv
 │
 ├── models/ # 数据结构定义
 │ └── SmartGrader/
@@ -166,13 +164,15 @@ back_end/
 │     ├── report_service.py # 学生/教师报告生成
 │     ├── SmartGraderGateway.py # 统一服务网关与流程管理
 │     └── init.py
-│ ├── feedback_process_service.py # 用户反馈处理模块（Bug/功能建议）
-│ ├── Netdisk_file_summary_service.py # 云盘资源聚合与索引
-│ ├── Smart_file_search_service.py # 文件搜索与智能推荐
-│ ├── Smart_organize_suggestion_service.py # 教学建议生成
-│ ├── Summary_teaching_program_service.py # 教案结构总结
-│ └── user_common_query_service.py # 用户行为分析接口
-│
+│     └── Chat/ #对话界面对应功能函数
+|     ├── Netdisk_file_summary_service.py # 云盘资源摘要与索引
+│     ├── Smart_file_search_service.py # 文件智能搜索
+│     ├── Smart_organize_suggestion_service.py # 文件智能归档建议
+│     ├── Summary_teaching_program_service.py # 教案总结与备课建议
+│     └── user_common_query_service.py # 用户非指令自然语言对话
+│     └── Feedback/ 
+│     ├── init.py
+│     ├── feedback_process_service.py #用户反馈功能后端
 ├── tools/ # 标注辅助工具
 │ └── region_annotator.py # 教师图形标注工具（区域坐标生成）
 │
@@ -185,11 +185,12 @@ back_end/
 │     ├── large_model_client.py # 文本大模型接口（如蓝心70B）
 │     ├── multimodal_client.py # 多模态模型接口（图+文本）
 │     └── init.py
-│ ├── General_Functions.py # 通用函数库
-│ ├── get_all_files.py # 文件遍历与资源采集
-│ ├── Way_of_Summary.py # 教案结构总结逻辑
-│ └── init.py
-│
+  └── Chat/
+│     ├── General_Functions.py # 通用函数库
+│     ├── get_all_files.py # 文件遍历与资源采集
+│     └── init.py
+│ ├──auth_util.py #蓝心权鉴模块
+│ ├──config.py #对话功能所有公共配置
 ├── app.py #  后端主服务入口（Flask Web 应用）
 ├── exam_runner.py #  多模态答题批量分析入口（图文题处理）
 ├── report_runner.py #  报告批量生成入口（学生+班级报告）
