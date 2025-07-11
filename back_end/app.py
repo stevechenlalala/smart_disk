@@ -1,6 +1,7 @@
 # app.py
-from flask import Flask, render_template, request, jsonify, session, redirect, url_for
+import tempfile
 import requests
+from flask import Flask, jsonify, session, redirect, url_for
 from datetime import timedelta
 from flask_cors import CORS
 import sys
@@ -11,7 +12,6 @@ import io
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE_DIR)
 
-import webbrowser
 import time
 import base64
 from io import BytesIO
@@ -22,32 +22,26 @@ import re
 from flask import send_from_directory
 import json
 import csv
-from sympy import false
-
-from back_end.utils.config import CONFIG
-from back_end.services.Summary_teaching_program_service import summary_teaching_program
-from back_end.services.Netdisk_file_summary_service import summary_all_files
-from back_end.services.Smart_file_search_service import smart_search
-from back_end.services.Smart_organize_suggestion_service import smart_organize_suggestion
-from back_end.services.user_common_query_service import *
-from back_end.services.feedback_process_service import send_feedback_email, secure_filename
+from back_end.utils.config import *
+from back_end.services.Chat.Summary_teaching_program_service import summary_teaching_program
+from back_end.services.Chat.Netdisk_file_summary_service import summary_all_files
+from back_end.services.Chat.Smart_file_search_service import smart_search
+from back_end.services.Chat.Smart_organize_suggestion_service import smart_organize_suggestion
+from back_end.services.Chat.user_common_query_service import *
+from back_end.services.Feedback.feedback_process_service import send_feedback_email, secure_filename
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
-frontend_path = os.path.join(current_dir, '../front_end/front_end/dist')
+frontend_path = os.path.join(current_dir, '../front_end/dist')
 app = Flask(__name__, static_folder=frontend_path, template_folder=frontend_path)
 app.secret_key = 'your_secret_key_here'
 CORS(app)
 
-
 # 公共配置
 BAIDU_TOKEN = CONFIG['baidu_token']
-API_URL = "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation"
-API_HEADERS = {"Content-Type": "application/json", "Authorization": "Bearer sk-5ecd7365532044a398a88d897e280b9e"}
-MODEL = "qwen-turbo"
 # 百度OAuth配置
-BAIDU_CLIENT_ID = 'WqM4WMYOV8A1WwhIHM0tDyY0Hz22tsZv'
-BAIDU_CLIENT_SECRET = 'fPNA3KDpqHVUeEfOxLjOqbgz2mHeg1Rm'
-CSV_PATH = 'file_summary/Netdisk_file_summary.csv'
+BAIDU_CLIENT_ID = CONFIG['client_id']
+BAIDU_CLIENT_SECRET = CONFIG['client_secret']
+CSV_PATH = CSV_PATH
 # 主路由处理
 # 更新主路由处理函数
 @app.route('/', defaults={'path': ''})
@@ -261,7 +255,7 @@ def process_command():
             subject = command[2:-2].strip()
             # 检查CSV文件是否存在
             if not os.path.exists(CSV_PATH):
-                result = "索引文件不存在，请先输入并发送[生成/刷新网盘文件摘要]以建立网盘文件索引"
+                result = "请先生成/刷新网盘文件摘要以生成文件索引摘要"
             else:
                 # 读取CSV文件，查找匹配的文件路径
                 found = False
@@ -283,8 +277,10 @@ def process_command():
             result = summary_all_files(BAIDU_TOKEN)
         elif command.startswith("帮我找到"):
             query = command
+            #csv_path = 'file_summary/Netdisk_file_summary.csv'
             result = smart_search(CSV_PATH,query)
         elif command == "为我提供文件归档建议":
+            #csv_path = 'file_summary/Netdisk_file_summary.csv'
             result = smart_organize_suggestion(CSV_PATH)
             # 处理带附件的命令
         elif attachment:
@@ -502,7 +498,7 @@ def generate_student_reports():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
-from flask import Response, request
+
 from back_end.exam_runner import process_all_students_streaming
 
 @app.route('/api/analyze_stream', methods=['GET'])
