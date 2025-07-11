@@ -185,7 +185,7 @@ back_end/
 │     ├── large_model_client.py # 文本大模型接口（如蓝心70B）
 │     ├── multimodal_client.py # 多模态模型接口（图+文本）
 │     └── init.py
-  └── Chat/
+│ └── Chat/
 │     ├── General_Functions.py # 通用函数库
 │     ├── get_all_files.py # 文件遍历与资源采集
 │     └── init.py
