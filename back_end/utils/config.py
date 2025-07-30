@@ -33,7 +33,7 @@ CONFIG = {
         }
     ],
 
-    'baidu_token': '123.9c8ad471fe594f75b31bec5f9afff60c.YHB8z9iM2MlNpK7mHhIepz04F_sAmzo2F__NVbS.bHRJUA',
+    'baidu_token': '123.1ef9d987a20884d996863c7c36993e7a.YmdzsWQ9btlG4Fg9gPDKG6JI5Hwz6o8sG8roiHL.3Mad7w',
     'client_id' : 'WqM4WMYOV8A1WwhIHM0tDyY0Hz22tsZv',
     'client_secret' : 'fPNA3KDpqHVUeEfOxLjOqbgz2mHeg1Rm',
 
