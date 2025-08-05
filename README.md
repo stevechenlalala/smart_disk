@@ -285,6 +285,106 @@ back_end/
 
 ```bash
 net start mysql80
+```
 
-如果服务名不同（不是 mysql80），可在服务管理器中确认。
+如果服务名不同（不是 `mysql80`），可在服务管理器中确认或使用：
 
+```bash
+sc query state= all | findstr /i "mysql"
+```
+
+---
+
+#### （二）导入数据库结构
+
+方法一：使用 Workbench 导入 SQL 文件：
+
+- 打开 MySQL Workbench
+- 连接数据库（使用上方账号信息）
+- 选择菜单：`File > Open SQL Script`，打开 `DB_smartdisk.sql`
+- 点击运行按钮（闪电图标）
+
+方法二：命令行导入：
+
+```bash
+mysql -u root -p123456 < DB_smartdisk.sql
+```
+
+---
+
+## 🗂 数据库表结构简述
+
+### 表：`sh_user`
+
+| 字段名         | 类型        | 描述                    |
+|----------------|-------------|-------------------------|
+| id             | BIGINT      | 自增主键                |
+| account_number | VARCHAR(16) | 用户账号                |
+| password       | VARCHAR(64) | 加密密码（bcrypt）      |
+| nickname       | VARCHAR(32) | 用户昵称                |
+| sign_in_time   | DATETIME    | 注册时间                |
+| user_status    | TINYINT     | 状态（默认 0 正常）     |
+| role           | ENUM        | 用户角色（默认 teacher）|
+| baidu_id       | VARCHAR(64) | 百度绑定 openid         |
+
+### 表：`sh_admin`
+
+| 字段名         | 类型        | 描述           |
+|----------------|-------------|----------------|
+| id             | BIGINT      | 主键           |
+| account_number | VARCHAR(16) | 管理员账号     |
+| password       | VARCHAR(64) | 密码（加密）   |
+| name           | VARCHAR(32) | 管理员名称     |
+| created_at     | DATETIME    | 创建时间       |
+
+---
+
+## 🚀 后端启动（Flask）
+
+### ✅ 依赖安装
+
+```bash
+pip install flask flask-mysqldb flask-cors flask-bcrypt requests
+```
+
+### ✅ 启动后端服务
+
+```bash
+python app.py
+```
+
+确保 `app.py` 中的 MySQL 配置为：
+
+```python
+app.config['MYSQL_HOST'] = 'localhost'
+app.config['MYSQL_USER'] = 'root'
+app.config['MYSQL_PASSWORD'] = '123456'
+app.config['MYSQL_DB'] = 'db_smartdisk'
+```
+
+---
+
+## 💻 前端登录系统说明
+
+### 页面功能：
+
+- `login.vue`
+  - 普通账号密码登录
+  - 百度扫码登录（成功跳转 `/chat`）
+- `setting.vue`
+  - 昵称修改、密码修改
+  - 百度账号绑定状态展示
+  - 注销账号（输入密码后删除账户）
+
+### 本地运行方式：
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## 🔐 安全提示
+
+- 所有密码均通过 bcrypt 加密
