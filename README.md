@@ -347,43 +347,6 @@ mysql -u root -p123456 < DB_smartdisk.sql
 pip install flask flask-mysqldb flask-cors flask-bcrypt requests
 ```
 
-### ✅ 启动后端服务
-
-```bash
-python app.py
-```
-
-确保 `app.py` 中的 MySQL 配置为：
-
-```python
-app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = '123456'
-app.config['MYSQL_DB'] = 'db_smartdisk'
-```
-
----
-
-## 💻 前端登录系统说明
-
-### 页面功能：
-
-- `login.vue`
-  - 普通账号密码登录
-  - 百度扫码登录（成功跳转 `/chat`）
-- `setting.vue`
-  - 昵称修改、密码修改
-  - 百度账号绑定状态展示
-  - 注销账号（输入密码后删除账户）
-
-### 本地运行方式：
-
-```bash
-npm install
-npm run dev
-```
-
----
 
 ## 🔐 安全提示
 
