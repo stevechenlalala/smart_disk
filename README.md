@@ -339,14 +339,20 @@ mysql -u root -p123456 < DB_smartdisk.sql
 
 ---
 
-## 🚀 后端启动（Flask）
+## 🚀 新增前后端启动（Flask、element-plus）
+### ✅ 前端依赖安装
 
-### ✅ 依赖安装
+```bash
+npm install element-plus
+```
+
+### ✅ 后端依赖安装
 
 ```bash
 pip install flask flask-mysqldb flask-cors flask-bcrypt requests
 ```
 
+npm install element-plus
 
 ## 🔐 安全提示
 
