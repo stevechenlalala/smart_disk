@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify
 from datetime import datetime
 from back_end.extensions import bcrypt, mysql
+from back_end.services.Auth.admin_auth_service import admin_required
 import requests
 import json
 
@@ -362,4 +363,49 @@ def subjects_meta():
         "common_tags": common_tags
     })
 
+@user_auth.route('/admin/users', methods=['GET'])
+@admin_required
+def admin_list_users():
+    page = int(request.args.get('page', 1))
+    size = int(request.args.get('size', 20))
+    kw = (request.args.get('kw') or '').strip()
+    offset = (page - 1) * size
 
+    cur = mysql.connection.cursor()
+    if kw:
+        cur.execute("""
+            SELECT SQL_CALC_FOUND_ROWS id, account_number, nickname, role, user_status, sign_in_time
+            FROM sh_user
+            WHERE account_number LIKE %s OR nickname LIKE %s
+            ORDER BY sign_in_time DESC
+            LIMIT %s OFFSET %s
+        """, (f'%{kw}%', f'%{kw}%', size, offset))
+    else:
+        cur.execute("""
+            SELECT SQL_CALC_FOUND_ROWS id, account_number, nickname, role, user_status, sign_in_time
+            FROM sh_user
+            ORDER BY sign_in_time DESC
+            LIMIT %s OFFSET %s
+        """, (size, offset))
+    rows = cur.fetchall()
+    cur.execute("SELECT FOUND_ROWS() AS total")
+    total = cur.fetchone()['total']
+    return jsonify({'list': rows, 'total': total, 'page': page, 'size': size})
+
+@user_auth.route('/admin/user/<account>', methods=['DELETE'])
+@admin_required
+def admin_delete_user(account):
+    cur = mysql.connection.cursor()
+
+    # 清理关系表与事件
+    cur.execute("DELETE FROM sh_favorite WHERE account_number=%s", (account,))
+    cur.execute("DELETE FROM sh_like WHERE account_number=%s", (account,))
+    cur.execute("DELETE FROM sh_event_log WHERE account_number=%s", (account,))
+
+    # 可选：删除其发布的资源（谨慎）——如需启用，取消注释下一行
+    # cur.execute("DELETE FROM sh_resource WHERE publisher=%s", (account,))
+
+    # 删除用户
+    cur.execute("DELETE FROM sh_user WHERE account_number=%s", (account,))
+    mysql.connection.commit()
+    return jsonify({'msg': '已删除用户及其关联记录'})

@@ -6,6 +6,10 @@ from datetime import datetime
 from back_end.extensions import bcrypt, mysql
 import json
 
+from flask import session
+from back_end.services.Auth.admin_auth_service import admin_required
+
+
 resource_auth = Blueprint('resource_auth', __name__, url_prefix='/api/resource')
 
 
@@ -305,3 +309,49 @@ def track_click():
     )
     mysql.connection.commit()
     return jsonify({'msg': 'ok'})
+
+# 追加：管理员分页列出所有资源（含基础计数）
+@resource_auth.route('/admin/resources', methods=['GET'])
+@admin_required
+def admin_list_resources():
+    page = int(request.args.get('page', 1))
+    size = int(request.args.get('size', 20))
+    kw = (request.args.get('kw') or '').strip()
+    offset = (page - 1) * size
+
+    cur = mysql.connection.cursor()
+    if kw:
+        cur.execute("""
+            SELECT SQL_CALC_FOUND_ROWS id, title, author, publisher, subject, grade,
+                   click_count, like_count, favorite_count, created_at
+            FROM sh_resource
+            WHERE title LIKE %s OR author LIKE %s OR publisher LIKE %s
+            ORDER BY created_at DESC
+            LIMIT %s OFFSET %s
+        """, (f'%{kw}%', f'%{kw}%', f'%{kw}%', size, offset))
+    else:
+        cur.execute("""
+            SELECT SQL_CALC_FOUND_ROWS id, title, author, publisher, subject, grade,
+                   click_count, like_count, favorite_count, created_at
+            FROM sh_resource
+            ORDER BY created_at DESC
+            LIMIT %s OFFSET %s
+        """, (size, offset))
+    rows = cur.fetchall()
+    cur.execute("SELECT FOUND_ROWS() AS total")
+    total = cur.fetchone()['total']
+    return jsonify({'list': rows, 'total': total, 'page': page, 'size': size})
+
+# 追加：管理员删除任意资源
+@resource_auth.route('/admin/resource/<int:rid>', methods=['DELETE'])
+@admin_required
+def admin_delete_resource(rid):
+    cur = mysql.connection.cursor()
+    # 清理关系/事件
+    cur.execute("DELETE FROM sh_favorite WHERE resource_id=%s", (rid,))
+    cur.execute("DELETE FROM sh_like WHERE resource_id=%s", (rid,))
+    cur.execute("DELETE FROM sh_event_log WHERE resource_id=%s", (rid,))
+    # 删除资源
+    cur.execute("DELETE FROM sh_resource WHERE id=%s", (rid,))
+    mysql.connection.commit()
+    return jsonify({'msg': '资源已删除'})
